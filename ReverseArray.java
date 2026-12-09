@@ -1,27 +1,31 @@
 
-import java.util.*;
-
 public class ReverseArray {
+
+    static void reverse(int[] arr, int left, int right) {
+
+        while (left < right) {
+
+            int temp = arr[left];
+
+            arr[left] = arr[right];
+
+            arr[right] = temp;
+
+            left++;
+            right--;
+        }
+    }
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        int[] arr = {10, 20, 30, 40, 50};
 
-        System.out.println("Enter array size:");
-        int n = sc.nextInt();
+        reverse(arr, 0, arr.length - 1);
 
-        int[] arr = new int[n];
+        System.out.println("Reversed Array:");
 
-        System.out.println("Enter array elements:");
-
-        for (int i = 0; i < n; i++) {
-            arr[i] = sc.nextInt();
-        }
-
-        System.out.println("Array elements in reverse order:");
-
-        for (int i = n - 1; i >= 0; i--) {
-            System.out.print(arr[i] + " ");
+        for (int num : arr) {
+            System.out.print(num + " ");
         }
     }
 }
